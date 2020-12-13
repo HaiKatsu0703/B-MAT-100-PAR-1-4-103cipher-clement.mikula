@@ -26,7 +26,8 @@ def cipher(msg, key, cryp):
     for i in range(len(k)):
         for j in range(len(k[0])):
             print(k[i][j], end = '')
-            print('\t', end = '')
+            if j != len(k[0]) - 1:
+                print('\t', end = '')
         print()
     print()
     print()
@@ -39,7 +40,8 @@ def cipher(msg, key, cryp):
             for j in range(len(mul[0])):
                 if mul[i][j] != 0:
                     print(mul[i][j], end = '')
-                    print(' ', end = '')
+                    if j != len(mul[0]) - 1:
+                        print(' ', end = '')
         print() 
     if cryp == "1":
         print("Decrypted message:")
