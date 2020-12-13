@@ -12,13 +12,37 @@ from src.matrix_mul import matrix_mul
 from src.determinant import determinant
 from src.inverse import inverse
 from src.transpose import transpose
-from src.cof import cof
-from src.determinant_mat3 import determinant_mat3 
-from src.inverse_mat3 import inverse_mat3
 from src.dec_to_mat import dec_to_mat
 from src.matrix_to_string import matrix_to_string
 import math
-import sys    
+import sys
+
+def cof(a, i, j):
+    neg = 1
+    if (i + j) % 2 != 0:
+        neg = -1
+    l = []
+    for n in range(len(a)):
+        if n != i:
+            for c in range(len(a)):
+                if c != j:
+                    l.append(a[n][c])
+    det = determinant([[l[0], l[1]], [l[2], l[3]]])
+    return det * neg
+
+def determinant_mat3(a):
+    return a[0][0] * cof(a, 0, 0) + a[0][1] * cof(a,  0, 1) + a[0][2] * cof(a, 0, 2)
+
+def inverse_mat3(a):
+    det = determinant_mat3(a)
+    if determinant_mat3(a) != 0:
+        res = []
+        for i in range(len(a)):
+            row = []
+            for j in range(len(a)):
+                row.append(1/det * cof(a, j, i))
+            res.append(row) 
+    return res
 
 def cipher(msg, key, cryp):
     k = str_to_matrix(key)
